@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "oxc",
+    "react",
+    "nextjs"
+  ],
+  "ignorePatterns": [
+    "**/node_modules/**",
+    ".next/**",
+    "out/**",
+    "next-env.d.ts"
+  ]
+}

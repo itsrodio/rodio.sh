@@ -1,0 +1,21 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: frontend
+      group:
+        parallel: false
+        jobs:
+          - name: oxlint
+            glob: "*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"
+            run: pnpm exec oxlint --fix --no-error-on-unmatched-pattern {staged_files}
+            stage_fixed: true
+
+          - name: oxfmt
+            glob: "*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,json,jsonc,css,html,md,yml,yaml}"
+            run: pnpm exec oxfmt --write --no-error-on-unmatched-pattern {staged_files}
+            stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
